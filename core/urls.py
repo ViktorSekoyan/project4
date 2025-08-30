@@ -1,0 +1,15 @@
+from django.urls import path
+from django.conf import settings
+from . import views
+from django.conf.urls.static import static 
+
+urlpatterns = [
+    path('',views.index,name='index'),
+    path('contact/',views.contact,name='contact'),
+    path('properties/',views.properties,name='properties'),
+    path('property_details/',views.property_details,name='property_details'),
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
